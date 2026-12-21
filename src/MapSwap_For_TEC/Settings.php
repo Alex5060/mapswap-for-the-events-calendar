@@ -108,6 +108,12 @@ class Settings {
 				'type' => 'html',
 				'html' => '<h3 class="tec-settings-form__section-header tec-settings-form__section-header--sub">' . esc_html__( 'Single Event Page', 'mapswap-for-the-events-calendar' ) . '</h3>',
 			],
+			Settings::OPTION_PREFIX . 'click_to_load_single'        => [
+				'type'            => 'checkbox_bool',
+				'label'           => esc_html_x( 'Load the map on click', 'option label', 'mapswap-for-the-events-calendar' ),
+				'tooltip'         => esc_html__( 'Show a "Show the map" button instead of the map. Nothing is loaded from OpenStreetMap or the Leaflet library CDN until the visitor clicks it, so no IP address is sent to them without consent (GDPR).', 'mapswap-for-the-events-calendar' ),
+				'validation_type' => 'boolean',
+			],
 			Settings::OPTION_PREFIX . 'zoom_control_single'         => [
 				'type'            => 'checkbox_bool',
 				'label'           => esc_html_x( 'Enable zoom control', 'option label', 'mapswap-for-the-events-calendar' ),

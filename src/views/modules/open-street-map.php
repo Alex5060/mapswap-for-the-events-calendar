@@ -43,4 +43,8 @@ if ( class_exists( 'Tribe__Events__Pro__Geo_Loc' ) && 1 == get_post_meta( $venue
 $shortcode = '[leaflet-map ' . $address . ' zoom=' . $zoomlevel . ' zoomcontrol=' . $zoomcontrol . ' height=' . $mapheight . ' width=' . $mapwidth . ']';
 $shortcode .= '[leaflet-marker]';
 
-echo do_shortcode( $shortcode );
+if ( AGU\MapSwap_For_TEC\Click_To_Load::is_enabled() ) {
+	echo AGU\MapSwap_For_TEC\Click_To_Load::render( $shortcode, (string) $mapwidth, (string) $mapheight ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in render(); the map comes from the Leaflet Map shortcode.
+} else {
+	echo do_shortcode( $shortcode );
+}

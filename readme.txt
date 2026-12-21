@@ -128,6 +128,10 @@ We're always interested in your feedback. The [Support](https://wordpress.org/su
 
 == Changelog ==
 
+= [TBD] =
+
+* Feature - Added a "Load the map on click" setting for single event and venue maps. The map, the Leaflet library and the OpenStreetMap tiles are only loaded after the visitor clicks "Show the map", so no IP address is sent to third-party servers without consent (GDPR). Filters: `mapswap_for_tec_click_to_load`, `mapswap_for_tec_click_to_load_text`, `mapswap_for_tec_click_to_load_button`.
+
 = [1.1.1] 2026-05-06 =
 
 * Fix - The default zoom level and map dimensions on single event/venue maps now apply correctly when a setting was saved as an empty string.

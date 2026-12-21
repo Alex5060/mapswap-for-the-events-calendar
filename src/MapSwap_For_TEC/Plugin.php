@@ -81,6 +81,15 @@ class Plugin {
 	public Settings $settings;
 
 	/**
+	 * Stores Click_To_Load class instance.
+	 *
+	 * @since TBD
+	 *
+	 * @var Click_To_Load
+	 */
+	public Click_To_Load $click_to_load;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 1.0.0
@@ -157,8 +166,10 @@ class Plugin {
 	protected function register(): void {
 		$this->main = new Main();
 		$this->settings = new Settings();
+		$this->click_to_load = new Click_To_Load();
 
 		$this->main->hook();
 		$this->settings->hook();
+		$this->click_to_load->hook();
 	}
 }
