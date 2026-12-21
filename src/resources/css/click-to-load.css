@@ -26,6 +26,13 @@
 	font-size: .875em;
 }
 
+/* The Events Calendar's map container is a flex box: without a width, the
+   map would shrink to nothing. */
+.mapswap-click-to-load__loaded {
+	width: 100%;
+	max-width: 100%;
+}
+
 .mapswap-click-to-load__loaded:focus {
 	outline: none;
 }
