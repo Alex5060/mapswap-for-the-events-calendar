@@ -75,10 +75,37 @@
 		}, Promise.resolve() );
 	}
 
+	function showError( box, map, error ) {
+		var message = document.createElement( 'p' );
+		var target = map && map.parentNode ? map : box;
+
+		window.console && console.error( '[MapSwap]', error );
+
+		message.className = 'mapswap-click-to-load__error';
+		message.textContent = ( box.getAttribute( 'data-mapswap-error' ) || '' ) + ( error && error.message ? ' (' + error.message + ')' : '' );
+		target.insertBefore( message, target.firstChild );
+
+		if ( target === box ) {
+			box.removeAttribute( 'aria-busy' );
+		}
+	}
+
 	function showMap( box ) {
+		try {
+			loadMap( box );
+		} catch ( error ) {
+			showError( box, null, error );
+		}
+	}
+
+	function loadMap( box ) {
 		var button = box.querySelector( '.mapswap-click-to-load__button' );
 		var template = box.querySelector( 'template' );
 		var assets = {};
+
+		if ( ! template || ! template.content ) {
+			throw new Error( 'map template missing' );
+		}
 
 		try {
 			assets = JSON.parse( box.getAttribute( 'data-mapswap-assets' ) || '{}' );
@@ -110,6 +137,10 @@
 			.then( function () {
 				var plugin = window.WPLeafletMapPlugin;
 
+				if ( ! window.L || ! plugin || 'function' !== typeof plugin.init ) {
+					throw new Error( 'Leaflet not loaded' );
+				}
+
 				// Leaflet Map renders the queued maps on window load, which is
 				// over: render them now. Once ready, new maps render directly.
 				if ( ! initialized && plugin && 'function' === typeof plugin.init ) {
@@ -117,13 +148,14 @@
 					plugin.init();
 				}
 
+				if ( ! map.querySelector( '.leaflet-container' ) ) {
+					throw new Error( 'map not created' );
+				}
+
 				map.focus();
 			} )
-			.catch( function () {
-				var error = document.createElement( 'p' );
-				error.className = 'mapswap-click-to-load__error';
-				error.textContent = box.getAttribute( 'data-mapswap-error' ) || '';
-				map.insertBefore( error, map.firstChild );
+			.catch( function ( error ) {
+				showError( box, map, error instanceof Error ? error : new Error( 'could not load ' + ( error && error.target && ( error.target.src || error.target.href ) || 'a file' ) ) );
 			} );
 	}
 
